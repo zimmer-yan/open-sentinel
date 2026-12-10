@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Sentinel') · Sentinel</title>
-    @vite(['resources/css/open-sentinel.css', 'resources/js/open-sentinel-app.js'])
     <link
         rel="stylesheet"
         href="{{ asset('vendor/open-sentinel/css/open-sentinel.css') }}"

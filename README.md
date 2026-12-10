@@ -27,7 +27,7 @@ composer require zimmer-yan/open-sentinel
 ### 2. Publish the configuration
 
 ```bash
-php artisan vendor:publish --tag=opensentinel-config
+php artisan vendor:publish --tag=open-sentinel-config
 ```
 
 ### 3. Publish the styles / scripts

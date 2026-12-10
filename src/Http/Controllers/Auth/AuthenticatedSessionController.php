@@ -12,7 +12,7 @@ class AuthenticatedSessionController extends Controller
 {
     public function create(): View
     {
-        return view('open-sentinel::open-sentinel::auth.login');
+        return view('open-sentinel::auth.login');
     }
 
     public function store(Request $request): RedirectResponse
