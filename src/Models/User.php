@@ -17,7 +17,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory;
+    use Notifiable;
 
     /**
      * Get the attributes that should be cast.
@@ -39,12 +40,4 @@ class User extends Authenticatable
             'organization_members',
         )->withPivot('role')->withTimestamps();
     }
-
-    /*
-    public function ownedOrganizations(): HasMany
-    {
-        // Optional convenience relationship isn't needed for ownership
-        // unless you add an owner_id column to organizations.
-        return $this->hasMany(Organization::class, 'created_by');
-    }*/
 }

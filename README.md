@@ -67,14 +67,23 @@ class User extends OsUser
 One default your new laravel app will have a line in its `web.php` for the route to `/`. Remove it, or add your preferred route for the landing page:
 ```php
 // this is what the app contains
-Route::view('/', 'open-sentinel::landing')->name('home');
+Route::get('/', [AuthController::class, 'showLanding'])->name('home');
 // in your own web.php add something like this
-Route::view('/<your route to somewhere>/', 'open-sentinel::landing')->name('home');
+Route::get('/<your route to somewhere>/', [AuthController::class, 'showLanding'])->name('home');
 ```
 
 ---
 
 Your application is now ready to integrate with OpenSentinel.
+
+## Suggestions
+### Prune old data
+I would suggest you prune old data, at the moment the database is not very optimized, so to keep everything performant, clean up old unimportant data with cron commands like these:
+```cron
+0 3 * * * cd /path/to/your/app && php artisan open-sentinel:prune:issues --days=123 >> /dev/null 2>&1
+0 3 * * * cd /path/to/your/app && php artisan open-sentinel:prune:logs --days=123 >> /dev/null 2>&1
+```
+Or add them to a laravel schedule.
 
 ## OpenSentinel Dashboard
 

@@ -58,6 +58,7 @@ Desktop.ini
 
 # PHP tooling
 .php-cs-fixer.cache
+.phpcs-cache
 .phpactor.json
 .phpstorm.meta.php
 .phpstan/

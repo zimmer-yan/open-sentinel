@@ -16,7 +16,7 @@ class OrganizationController extends Controller
 {
     public function index(Request $request): View
     {
-        $organizations = $request->user()
+        $organizations = auth()->user()
             ->organizations()
             ->withCount('projects')
             ->orderBy('name')
@@ -123,7 +123,7 @@ class OrganizationController extends Controller
                 'slug' => $slug,
             ]);
 
-            $organization->members()->attach($request->user()->id, [
+            $organization->members()->attach(auth()->user()->id, [
                 'role' => 'owner',
             ]);
 
@@ -131,17 +131,5 @@ class OrganizationController extends Controller
         });
 
         return redirect()->route('organizations.projects.index', $organization);
-    }
-
-    private function authorizeMembership(
-        Request $request,
-        Organization $organization,
-    ): void {
-        abort_unless(
-            $organization->members()
-                ->whereKey($request->user()->id)
-                ->exists(),
-            403,
-        );
     }
 }

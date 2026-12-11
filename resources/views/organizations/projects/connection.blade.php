@@ -4,9 +4,9 @@
 
 @section('content')
     <div class="mb-8">
-        <a href="{{ route('organizations.overview', [$organization, $project]) }}"
+        <a href="{{ route('organizations.projects.index', [$organization]) }}"
            class="text-sm text-gray-400 hover:text-white">
-            ← {{ $project->name }}
+            ← Projects
         </a>
 
         <h1 class="mt-5 text-3xl font-semibold tracking-tight">

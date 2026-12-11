@@ -4,6 +4,8 @@ namespace OpenSentinel\Providers;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use OpenSentinel\Console\Commands\PruneLogs;
+use OpenSentinel\Console\Commands\PruneIssues;
 
 class OpenSentinelServiceProvider extends ServiceProvider
 {
@@ -24,6 +26,12 @@ class OpenSentinelServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                PruneIssues::class,
+                PruneLogs::class,
+            ]);
+        }
 
         // Register migrations.
         $this->loadMigrationsFrom(

@@ -9,7 +9,8 @@ final class EventNormalizer
 {
     public function __construct(
         private readonly PayloadRedactor $redactor,
-    ) {}
+    ) {
+    }
 
     public function normalize(array $event): NormalizedEvent
     {
@@ -25,11 +26,13 @@ final class EventNormalizer
 
         $level = $event['level'] ?? 'error';
 
-        if (! in_array(
-            $level,
-            ['fatal', 'error', 'warning', 'info', 'debug'],
-            true,
-        )) {
+        if (
+            ! in_array(
+                $level,
+                ['fatal', 'error', 'warning', 'info', 'debug'],
+                true,
+            )
+        ) {
             $level = 'error';
         }
 
@@ -79,7 +82,6 @@ final class EventNormalizer
                 $payload['release'] ?? null,
                 255,
             ),
-
             platform: $this->nullableString(
                 $payload['platform'] ?? null,
                 64,
@@ -87,7 +89,6 @@ final class EventNormalizer
             exceptionType: $exceptionType,
             exceptionValue: $exceptionValue,
             stacktrace: $frames,
-
             traceId: $this->nullableString(
                 data_get($trace, 'trace_id'),
                 32,
@@ -96,7 +97,6 @@ final class EventNormalizer
                 data_get($trace, 'span_id'),
                 16,
             ),
-
             runtimeName: $this->nullableString(
                 data_get($runtime, 'name'),
                 255,
@@ -109,7 +109,6 @@ final class EventNormalizer
                 $payload['server_name'] ?? null,
                 255,
             ),
-
             sdkName: $this->nullableString(
                 data_get($sdk, 'name'),
                 255,
@@ -118,7 +117,6 @@ final class EventNormalizer
                 data_get($sdk, 'version'),
                 255,
             ),
-
             contexts: is_array($contexts) ? $contexts : [],
             request: is_array($request) ? $request : [],
             breadcrumbs: is_array($breadcrumbs) ? $breadcrumbs : [],
@@ -142,7 +140,7 @@ final class EventNormalizer
         }
 
         try {
-            return new DateTimeImmutable('@'.(string) $timestamp);
+            return new DateTimeImmutable('@' . (string) $timestamp);
         } catch (\Throwable $e) {
             throw new InvalidArgumentException(
                 'Invalid event timestamp.',

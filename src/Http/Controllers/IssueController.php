@@ -68,7 +68,7 @@ class IssueController extends Controller
 
         $issues = $issuesQuery->paginate(10)
             ->withQueryString();
-            
+
         return view("open-sentinel::organizations.issues.index", compact(
             'organization',
             'projects',

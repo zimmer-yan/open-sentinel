@@ -7,7 +7,7 @@
     {{-- Page header --}}
     <x-open-sentinel::projects.header :organization="$organization" />
 
-    <form method="GET" action="{{ route('organizations.projects.index', $organization) }}" class="mb-8">
+    <form method="GET" action="{{ route('organizations.overview', $organization) }}" class="mb-8">
         <x-open-sentinel::project-multiselect
             :projects="$projects"
             :selected="$selected"

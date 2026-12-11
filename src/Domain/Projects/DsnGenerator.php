@@ -28,7 +28,7 @@ final class DsnGenerator
         }
 
         $port = parse_url($base, PHP_URL_PORT);
-        $authority = $host.($port ? ':'.$port : '');
+        $authority = $host . ($port ? ':' . $port : '');
 
         return sprintf(
             '%s://%s@%s/%d',

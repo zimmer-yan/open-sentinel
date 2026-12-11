@@ -179,7 +179,7 @@ class EnvelopeController extends Controller
                 'success' => true,
                 'accepted' => $accepted,
             ], 202);
-        } catch (InvalidArgumentException|RuntimeException $e) {
+        } catch (InvalidArgumentException | RuntimeException $e) {
             Log::warning('Invalid envelope received', [
                 'project_id' => $project->id,
                 'exception' => $e::class,

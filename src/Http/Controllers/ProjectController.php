@@ -177,7 +177,7 @@ class ProjectController extends Controller
     ): void {
         abort_unless(
             $organization->members()
-                ->whereKey($request->user()->id)
+                ->whereKey(auth()->user()->id)
                 ->exists(),
             403,
         );

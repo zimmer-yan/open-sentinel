@@ -12,6 +12,10 @@ class AuthController extends Controller
 {
     public function showLanding()
     {
+        if (auth()->check()) {
+            return redirect()->route('organizations.index');
+        }
+
         return view('open-sentinel::landing');
     }
 
@@ -22,18 +26,6 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        // Workaround: Always log in as the user with id = 1
-        $user = User::find(1);
-
-        if (!$user) {
-            return back()->withErrors(['email' => 'Default user with ID 1 not found. Please seed your database.']);
-        }
-
-        Auth::login($user);
-
-        return redirect()->route('open-sentinel.landing')->with('success', 'Logged in successfully as User #1!');
-        
-        /* 
         // Standard implementation (uncomment when real auth is needed):
         $credentials = $request->validate([
             'email' => ['required', 'email'],
@@ -42,13 +34,12 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended(route('landing'))->with('success', 'Logged in successfully!');
+            return redirect()->intended(route('home'))->with('success', 'Logged in successfully!');
         }
 
         throw ValidationException::withMessages([
             'email' => __('auth.failed'),
         ]);
-        */
     }
 
     public function showRegister()
@@ -70,6 +61,6 @@ class AuthController extends Controller
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
         ]);
-        return redirect()->route('open-sentinel.landing')->with('success', 'Account created! Please log in.');
+        return redirect()->route('home')->with('success', 'Account created! Please log in.');
     }
 }

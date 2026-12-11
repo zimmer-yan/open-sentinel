@@ -11,7 +11,8 @@ final class IssueGrouper
 {
     public function __construct(
         private readonly FingerprintGenerator $fingerprints,
-    ) {}
+    ) {
+    }
 
     public function persist(
         Project $project,
@@ -67,9 +68,11 @@ final class IssueGrouper
 
             $issue->refresh();
 
-            if ($normalized['occurred_at']->greaterThan(
-                $issue->last_seen_at,
-            )) {
+            if (
+                $normalized['occurred_at']->greaterThan(
+                    $issue->last_seen_at,
+                )
+            ) {
                 $issue->update([
                     'last_seen_at' => $normalized['occurred_at'],
                 ]);
@@ -87,7 +90,7 @@ final class IssueGrouper
         $message = $exception['value'] ?? ($event['message'] ?? '');
 
         return mb_substr(
-            trim($type.': '.$message),
+            trim($type . ': ' . $message),
             0,
             255,
         );

@@ -28,8 +28,9 @@
             <div class="group rounded-xl border border-gray-800 bg-gray-900 p-5 transition hover:border-violet-600">
 
                 {{-- Project details link --}}
-                <a href="{{ route('organizations.projects.index', [
+                <a href="{{ route('organizations.overview', [
                         'organization' => $organization,
+                        'projects' => [$project->id],
                     ]) }}"
                 class="block">
 
@@ -83,7 +84,6 @@
                             'project' => $project,
                         ]) }}"
                     class="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500">
-                        <span>⚡</span>
                         Configure SDK
                         <span>→</span>
                     </a>
@@ -99,60 +99,73 @@
         @endforelse
         </section>
 
-        <aside class="h-fit rounded-xl border border-gray-800 bg-gray-900 p-6">
-            <h2 class="text-lg font-semibold">Create a project</h2>
-            <p class="mt-2 text-sm text-gray-400">
-                Each project gets its own events, issues, and ingestion keys.
-            </p>
+        <section class="flex flex-col" style="gap: 16px">
+            <aside class="h-fit rounded-xl border border-gray-800 bg-gray-900 p-6">
+                <h2 class="text-lg font-semibold">Create a project</h2>
+                <p class="mt-2 text-sm text-gray-400">
+                    Each project gets its own events, issues, and ingestion keys.
+                </p>
 
-            <form method="POST"
-                  action="{{ route('organizations.projects.store', $organization) }}"
-                  class="mt-5 space-y-4">
-                @csrf
+                <form method="POST"
+                    action="{{ route('organizations.projects.store', $organization) }}"
+                    class="mt-5 space-y-4">
+                    @csrf
 
-                <div>
-                    <label for="name" class="mb-2 block text-sm font-medium">
-                        Project name
-                    </label>
-                    <input id="name" name="name" type="text"
-                           value="{{ old('name') }}" required maxlength="100"
-                           placeholder="My Laravel API"
-                           class="w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2.5 outline-none focus:border-violet-500">
-                    @error('name')
-                        <p class="mt-2 text-sm text-red-400">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div>
-                    <label for="platform" class="mb-2 block text-sm font-medium">
-                        Platform
-                    </label>
-                    <select id="platform" name="platform" required
+                    <div>
+                        <label for="name" class="mb-2 block text-sm font-medium">
+                            Project name
+                        </label>
+                        <input id="name" name="name" type="text"
+                            value="{{ old('name') }}" required maxlength="100"
+                            placeholder="My Laravel API"
                             class="w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2.5 outline-none focus:border-violet-500">
-                        @foreach ([
-                            'laravel' => 'Laravel',
-                            'php' => 'PHP',
-                            'javascript' => 'JavaScript',
-                            'python' => 'Python',
-                            'node' => 'Node.js',
-                            'other' => 'Other',
-                        ] as $value => $label)
-                            <option value="{{ $value }}"
-                                @selected(old('platform', 'laravel') === $value)>
-                                {{ $label }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('platform')
-                        <p class="mt-2 text-sm text-red-400">{{ $message }}</p>
-                    @enderror
-                </div>
+                        @error('name')
+                            <p class="mt-2 text-sm text-red-400">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-                <button type="submit"
-                        class="w-full rounded-lg bg-violet-600 px-4 py-2.5 font-medium hover:bg-violet-500">
-                    Create project
-                </button>
-            </form>
-        </aside>
+                    <div>
+                        <label for="platform" class="mb-2 block text-sm font-medium">
+                            Platform
+                        </label>
+                        <select id="platform" name="platform" required
+                                class="w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2.5 outline-none focus:border-violet-500">
+                            @foreach ([
+                                'laravel' => 'Laravel',
+                                'php' => 'PHP',
+                                'javascript' => 'JavaScript',
+                                'python' => 'Python',
+                                'node' => 'Node.js',
+                                'other' => 'Other',
+                            ] as $value => $label)
+                                <option value="{{ $value }}"
+                                    @selected(old('platform', 'laravel') === $value)>
+                                    {{ $label }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('platform')
+                            <p class="mt-2 text-sm text-red-400">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <button type="submit"
+                            class="w-full rounded-lg bg-violet-600 px-4 py-2.5 font-medium hover:bg-violet-500">
+                        Create project
+                    </button>
+                </form>
+            </aside>
+
+            {{-- Manage members aside --}}
+            <aside class="h-fit rounded-xl border border-gray-800 bg-gray-900 p-6">
+                <h2 class="text-lg font-semibold">Manage members</h2>
+
+                <a href="{{ route('organizations.members', $organization) }}"
+                class="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-center text-sm font-medium transition hover:bg-violet-500">
+                    <span>Manage organization members</span>
+                    <span class="shrink-0">→</span>
+                </a>
+            </aside>
+        </section>
     </div>
 @endsection

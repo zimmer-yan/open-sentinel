@@ -26,10 +26,12 @@ final class CreateProject
             $base = $slug;
             $suffix = 2;
 
-            while ($organization->projects()
+            while (
+                $organization->projects()
                 ->where('slug', $slug)
-                ->exists()) {
-                $slug = $base.'-'.$suffix++;
+                ->exists()
+            ) {
+                $slug = $base . '-' . $suffix++;
             }
 
             $project = $organization->projects()->create([

@@ -150,7 +150,7 @@ class EnvelopeController extends Controller
                 'success' => true,
                 'accepted' => $accepted,
             ], 202);
-        } catch (InvalidArgumentException|RuntimeException $e) {
+        } catch (InvalidArgumentException | RuntimeException $e) {
             return response()->json([
                 'error' => 'Invalid envelope.',
             ], 400);

@@ -6,10 +6,12 @@ use Illuminate\Support\Facades\Log;
 use function Sentry\captureException;
 
 use OpenSentinel\Http\Controllers\OrganizationController;
+use OpenSentinel\Http\Controllers\OrganizationMemberController;
 use OpenSentinel\Http\Controllers\ProjectController;
 use OpenSentinel\Http\Controllers\ProjectConnectionController;
 use OpenSentinel\Http\Controllers\IssueController;
 use OpenSentinel\Http\Controllers\LogController;
+use OpenSentinel\Http\Controllers\AuthController;
 use OpenSentinel\Http\Controllers\Auth\AuthenticatedSessionController;
 use OpenSentinel\Http\Controllers\Auth\RegisteredUserController;
 
@@ -19,7 +21,7 @@ use OpenSentinel\Http\Controllers\Auth\RegisteredUserController;
 |--------------------------------------------------------------------------
 */
 
-Route::view('/', 'open-sentinel::landing')->name('home');
+Route::get('/', [AuthController::class, 'showLanding'])->name('home');
 
 /*
 |--------------------------------------------------------------------------
@@ -38,13 +40,12 @@ Route::middleware(['web', 'guest'])->group(function () {
         Route::get('/register', 'create')->name('register');
         Route::post('/register', 'store')->name('register.store');
     });
-
 });
 
 Route::post('/logout', [
     AuthenticatedSessionController::class,
     'destroy',
-])->middleware('auth')->name('logout');
+])->middleware(['web', 'auth'])->name('logout');
 
 /*
 |--------------------------------------------------------------------------
@@ -53,7 +54,10 @@ Route::post('/logout', [
 */
 
 Route::middleware(['web', 'auth'])->group(function () {
-
+    Route::get('/', [AuthController::class, 'showLanding'])->name('home');
+    Route::get('/_auth', function () {
+        dd(auth()->user());
+    });
     /*
     |--------------------------------------------------------------------------
     | Dashboard
@@ -79,9 +83,19 @@ Route::middleware(['web', 'auth'])->group(function () {
 
             Route::post('/', 'store')->name('store');
 
+            // TODO: general overview over all project, probably move elsewhere
             Route::get('/{organization}', 'show')
                 ->name('overview');
 
+            Route::get(
+                '{organization}/members',
+                [OrganizationMemberController::class, 'members']
+            )->name('members');
+
+            Route::post(
+                '{organization}/members',
+                [OrganizationMemberController::class, 'addMember']
+            )->name('members.add');
         });
 
     /*
@@ -113,7 +127,6 @@ Route::middleware(['web', 'auth'])->group(function () {
                 ProjectConnectionController::class,
                 'revoke',
             ])->name('keys.revoke');
-
         });
 
     /*
@@ -136,7 +149,6 @@ Route::middleware(['web', 'auth'])->group(function () {
 
             Route::patch('/{issue}/reopen', 'reopen')
                 ->name('reopen');
-
         });
 
     /*
@@ -149,7 +161,6 @@ Route::middleware(['web', 'auth'])->group(function () {
         '/organizations/{organization}/logs',
         [LogController::class, 'index']
     )->name('organizations.logs.index');
-
 });
 
 /*
@@ -162,7 +173,6 @@ Route::middleware(['web', 'auth'])->group(function () {
 */
 
 if (app()->environment(['local', 'testing'])) {
-
     Route::prefix('_debug/sentry')->middleware('auth')->group(function () {
 
         Route::get('/exception', function () {
@@ -197,9 +207,6 @@ if (app()->environment(['local', 'testing'])) {
                 'success' => true,
                 'message' => 'Test logs sent.',
             ]);
-
         })->name('debug.sentry.logs');
-
     });
-
 }

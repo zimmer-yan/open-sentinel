@@ -17,7 +17,7 @@ class LogController extends Controller
     ): View {
         abort_unless(
             $organization->members()
-                ->where('users.id', $request->user()->id)
+                ->where('users.id', auth()->user()->id)
                 ->exists(),
             403,
         );
@@ -56,9 +56,9 @@ class LogController extends Controller
                     default => null,
                 };
 
-                if ($range) {
-                    $query->where('occurred_at', '>=', $range);
-                }
+            if ($range) {
+                $query->where('occurred_at', '>=', $range);
+            }
             })
             ->orderByDesc('occurred_at')
             ->paginate(10)
