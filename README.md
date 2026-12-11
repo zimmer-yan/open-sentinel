@@ -63,6 +63,17 @@ use OpenSentinel\Models\User as OsUser;
 class User extends OsUser
 ```
 
+### 6. Allow routing to the app
+One default your new laravel app will have a line in its `web.php` for the route to `/`. Remove it, or add your preferred route for the landing page:
+```php
+// this is what the app contains
+Route::view('/', 'open-sentinel::landing')->name('home');
+// in your own web.php add something like this
+Route::view('/<your route to somewhere>/', 'open-sentinel::landing')->name('home');
+```
+
+---
+
 Your application is now ready to integrate with OpenSentinel.
 
 ## OpenSentinel Dashboard
